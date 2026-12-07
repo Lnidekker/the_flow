@@ -145,8 +145,8 @@ tf_step_syn_table = (
 #   ['<constraint mode>', '<process>', '<voltage>', '<temperature>', '<extraction>', '<type of analysis>']
 # Types of analysis: s - setup; h - hold.
 mmmc_analysis_view_impl_table = (
-    ['func', 'ss', 'lv', '125', 'cw', 's', 'active'],
-    ['scan_capture scan_shift', 'ss', 'lv', '125', 'cw', 's', 'non_active'],
+    ['func', 'ss', 'lv', '125', 'cw', 's h', 'active'],
+    ['scan_capture scan_shift', 'ss', 'lv', '125', 'cw', 's h', 'non_active'],
     ['func', 'ff', 'hv', '0', 'cb', 'h p', 'active'],
     ['scan_capture scan_shift', 'ff', 'hv', '0', 'cb', 'h p', 'non_active']
 )
