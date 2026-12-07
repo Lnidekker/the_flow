@@ -880,9 +880,7 @@ class MmmcGen(Messages, CommonFunc):
             sys.stdout = f
             print(self.set_analysis_view_template(
                 self.make_analysis_view_setup(),
-                self.make_analysis_view_setup() + ' ' +
-                self.make_analysis_view_hold() + ' ' +
-                self.make_analysis_view_power()
+                self.make_analysis_view_hold()
             ))
         sys.stdout = original_stdout
 
