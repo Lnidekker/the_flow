@@ -23,7 +23,8 @@ class MmmcGen(Messages, CommonFunc):
                  mmmc_pvt_qrc_table_,
                  mmmc_qrc_file_table_,
                  mmmc_sdc_mode_table_,
-                 mmmc_ocv_table_
+                 mmmc_ocv_table_,
+                 mmmc_ilm_sdc_mode_table_=()
                  ):
         self.mmmc_analysis_view_table = mmmc_analysis_view_table_
         self.mmmc_pvt_p_table = mmmc_pvt_p_table_
@@ -35,6 +36,7 @@ class MmmcGen(Messages, CommonFunc):
         self.mmmc_pvt_qrc_table = mmmc_pvt_qrc_table_
         self.mmmc_qrc_file_table = mmmc_qrc_file_table_
         self.mmmc_sdc_mode_table = mmmc_sdc_mode_table_
+        self.mmmc_ilm_sdc_mode_table = mmmc_ilm_sdc_mode_table_
         self.mmmc_ocv_table = mmmc_ocv_table_
 
     def check_pvtq_table_for_repeating_aliases(self, table, table_name):
@@ -73,6 +75,7 @@ class MmmcGen(Messages, CommonFunc):
                                self.mmmc_analysis_view_table[i][6].split()
                                ):
                 global_tf_vars.mmmc_analysis_view_table_sdc_mode[n] = mix[0]
+                global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode[n] = mix[0]
                 global_tf_vars.mmmc_analysis_view_table_pvt_p[n] = mix[1]
                 global_tf_vars.mmmc_analysis_view_table_pvt_v[n] = mix[2]
                 global_tf_vars.mmmc_analysis_view_table_pvt_t[n] = mix[3]
@@ -88,6 +91,7 @@ class MmmcGen(Messages, CommonFunc):
                 global_tf_vars.mmmc_analysis_view_table_qrc[n] = ''
                 global_tf_vars.mmmc_analysis_view_table_temperature[n] = ''
                 global_tf_vars.mmmc_analysis_view_table_sdc_mode_file[n] = ''
+                global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode_file[n] = ''
                 n = n + 1
 
         self.tf_info('(TFMmmcGen.parsing_analysis_view_table) finish')
@@ -685,9 +689,31 @@ class MmmcGen(Messages, CommonFunc):
             global_tf_vars.mmmc_analysis_view_table_sdc_mode_file_all[self.mmmc_sdc_mode_table[i][0]] = list_
 
         for i in range(len(global_tf_vars.mmmc_analysis_view_table_sdc_mode)):
+            global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode_file_all[
+                global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode[i]] = ''
+
+        for i in range(len(self.mmmc_ilm_sdc_mode_table)):
+            list_ = ''
+            for j in range(1, len(self.mmmc_ilm_sdc_mode_table[i])):
+                if self.tf_file_exists_check(global_tf_vars.tf_run_dir_in_sdc + '/' +
+                                             self.mmmc_ilm_sdc_mode_table[i][j]) == 'True':
+                    if list_ == '':
+                        list_ = '../in/sdc/' + self.mmmc_ilm_sdc_mode_table[i][j]
+                    else:
+                        list_ = list_ + ' ' + '../in/sdc/' + self.mmmc_ilm_sdc_mode_table[i][j]
+                elif self.mmmc_ilm_sdc_mode_table[i][j] != '' or self.mmmc_ilm_sdc_mode_table[i][0] != '':
+                    self.mmmcgen_1(global_tf_vars.tf_run_dir_in_sdc + '/' + self.mmmc_ilm_sdc_mode_table[i][j],
+                                   'mmmc_ilm_sdc_mode_table[' + self.mmmc_ilm_sdc_mode_table[i][0] + ']')
+            global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode_file_all[
+                self.mmmc_ilm_sdc_mode_table[i][0]] = list_
+
+        for i in range(len(global_tf_vars.mmmc_analysis_view_table_sdc_mode)):
             global_tf_vars.mmmc_analysis_view_table_sdc_mode_file[i] = \
                 global_tf_vars.mmmc_analysis_view_table_sdc_mode_file_all[
                     global_tf_vars.mmmc_analysis_view_table_sdc_mode[i]]
+            global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode_file[i] = \
+                global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode_file_all[
+                    global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode[i]]
 
         self.tf_info('(TFMmmcGen.make_sdc_files_for_each_view) finish')
 
@@ -751,9 +777,14 @@ class MmmcGen(Messages, CommonFunc):
         return t.render(n=name, t_c=timing_condition, rc_c=rc_corner)
 
     @staticmethod
-    def create_constraint_mode_template(name, sdc_files):
-        t = Template('create_constraint_mode -name {{ n }} -sdc_files \"{{ s_f }}\"')
-        return t.render(n=name, s_f=sdc_files)
+    def create_constraint_mode_template(name, sdc_files, ilm_sdc_files=''):
+        if ilm_sdc_files != '':
+            t = Template('create_constraint_mode -name {{ n }} -sdc_files \"{{ s_f }}\" '
+                         '-ilm_sdc_files \"{{ i_s_f }}\"')
+            return t.render(n=name, s_f=sdc_files, i_s_f=ilm_sdc_files)
+        else:
+            t = Template('create_constraint_mode -name {{ n }} -sdc_files \"{{ s_f }}\"')
+            return t.render(n=name, s_f=sdc_files)
 
     @staticmethod
     def create_analysis_view_template(name, constraint_mode, delay_corner):
@@ -857,7 +888,8 @@ class MmmcGen(Messages, CommonFunc):
             for i in range(len(global_tf_vars.mmmc_analysis_view_table_pvt_p)):
                 print(self.create_constraint_mode_template(
                     global_tf_vars.mmmc_analysis_view_table_sdc_mode[i],
-                    global_tf_vars.mmmc_analysis_view_table_sdc_mode_file[i]
+                    global_tf_vars.mmmc_analysis_view_table_sdc_mode_file[i],
+                    global_tf_vars.mmmc_analysis_view_table_ilm_sdc_mode_file[i]
                 ))
             print('#####')
         sys.stdout = original_stdout
@@ -896,6 +928,7 @@ class MmmcGen(Messages, CommonFunc):
             data = data.replace('-qrc_tech', '\\\n    -qrc_tech')
             data = data.replace('-rc_corner', '\\\n    -rc_corner')
             data = data.replace('-sdc_files', '\\\n    -sdc_files')
+            data = data.replace('-ilm_sdc_files', '\\\n    -ilm_sdc_files')
             data = data.replace('-constraint_mode', '\\\n    -constraint_mode')
             data = data.replace('-delay_corner', '\\\n    -delay_corner')
         with open(mmmc_config_file, 'w') as f:
@@ -993,7 +1026,8 @@ class MmmcGen(Messages, CommonFunc):
                                   tf_var_common.mmmc_pvt_qrc_table,
                                   tf_var_common.mmmc_qrc_file_table,
                                   tf_var_tmp.mmmc_sdc_mode_table,
-                                  tf_var_common.mmmc_ocv_table
+                                  tf_var_common.mmmc_ocv_table,
+                                  tf_var_tmp.mmmc_ilm_sdc_mode_table
                                   )
         elif global_tf_vars.tf_is_impl == 1:
             tf_mmmc_gen = MmmcGen(tf_var_tmp.mmmc_analysis_view_impl_table,
@@ -1006,7 +1040,8 @@ class MmmcGen(Messages, CommonFunc):
                                   tf_var_common.mmmc_pvt_qrc_table,
                                   tf_var_common.mmmc_qrc_file_table,
                                   tf_var_tmp.mmmc_sdc_mode_table,
-                                  tf_var_common.mmmc_ocv_table
+                                  tf_var_common.mmmc_ocv_table,
+                                  tf_var_tmp.mmmc_ilm_sdc_mode_table
                                   )
         elif global_tf_vars.tf_is_power == 1:
             tf_mmmc_gen = MmmcGen(tf_var_tmp.mmmc_analysis_view_power_table,
@@ -1019,7 +1054,8 @@ class MmmcGen(Messages, CommonFunc):
                                   tf_var_common.mmmc_pvt_qrc_table,
                                   tf_var_common.mmmc_qrc_file_table,
                                   tf_var_tmp.mmmc_sdc_mode_table,
-                                  tf_var_common.mmmc_ocv_table
+                                  tf_var_common.mmmc_ocv_table,
+                                  tf_var_tmp.mmmc_ilm_sdc_mode_table
                                   )
 
         if global_tf_vars.tf_is_syn == 1 or global_tf_vars.tf_is_impl == 1 or global_tf_vars.tf_is_power == 1:

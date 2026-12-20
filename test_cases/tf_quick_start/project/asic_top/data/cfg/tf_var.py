@@ -5,7 +5,8 @@ import os
 tf_dir_structure_table = (
     # Mandatory variables
     ['sdc',            os.environ['TF_PATH'] + '/test_cases/tf_quick_start/project/asic_top/data/sdc',
-                       os.environ['TF_PATH'] + '/test_cases/tf_quick_start/project/asic_top/data/sdc/io'
+                       os.environ['TF_PATH'] + '/test_cases/tf_quick_start/project/asic_top/data/sdc/io',
+                       os.environ['TF_PATH'] + '/test_cases/tf_quick_start/project/asic_top/data/sdc/ilm',
      ],  # <list of dirs>
     ['workarea_syn',   os.environ['TF_PATH'] + '/test_cases/tf_quick_start/project/asic_top/workarea'],  # <only one dir>
     ['workarea_impl',  os.environ['TF_PATH'] + '/test_cases/tf_quick_start/project/asic_top/workarea'],  # <only one dir>
@@ -121,6 +122,16 @@ mmmc_sdc_mode_table = (
     ['scan_shift', 'scan_shift_clocks.sdc',
                    'scan_shift_io.sdc'
      ]
+)
+
+# Variables from mmmc_ilm_sdc_mode_table are used to set ILM SDC files for
+# constraint modes during mmmc_gen execution.
+# Use the following mandatory template: ['<constraint mode name>', '<sdc file name>', ...]
+# SDC files will be searched in tf_dir_structure_table[sdc] directories.
+mmmc_ilm_sdc_mode_table = (
+    ['func',         'func_clocks_ilm.sdc'],
+    ['scan_capture', 'scan_capture_clocks_ilm.sdc'],
+    ['scan_shift',   'scan_shift_clocks_ilm.sdc'],
 )
 
 # Variables from mmmc_analysis_view_syn_table are used to set analysis views for synthesis during mmmc_gen execution.

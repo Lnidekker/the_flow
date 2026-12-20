@@ -89,6 +89,13 @@ def check_tables():
             m.init_6('mmmc_sdc_mode_table', 'tf_var.py')
 
     try:
+        tf_var_tmp.mmmc_ilm_sdc_mode_table
+    except AttributeError:
+        if global_tf_vars.tf_is_syn == 1 or global_tf_vars.tf_is_impl == 1 or global_tf_vars.tf_is_power == 1:
+            m.init_6('mmmc_ilm_sdc_mode_table', 'tf_var.py')
+        tf_var_tmp.mmmc_ilm_sdc_mode_table = ()
+
+    try:
         tf_var_tmp.tf_var_mmmc_table
     except AttributeError:
         if global_tf_vars.tf_is_syn == 1 or global_tf_vars.tf_is_impl == 1 or global_tf_vars.tf_is_power == 1:

@@ -17,7 +17,8 @@ class TclScrGen(Messages):
                  tf_var_common_table,
                  tf_var_mmmc_table,
                  mmmc_sdc_mode_table,
-                 tf_run_dir_in_cfg
+                 tf_run_dir_in_cfg,
+                 mmmc_ilm_sdc_mode_table
                  ):
         self.step_dir = step_dir
         self.step_table = step_table
@@ -31,6 +32,7 @@ class TclScrGen(Messages):
         self.tf_var_common_table = tf_var_common_table
         self.tf_var_mmmc_table = tf_var_mmmc_table
         self.mmmc_sdc_mode_table = mmmc_sdc_mode_table
+        self.mmmc_ilm_sdc_mode_table = mmmc_ilm_sdc_mode_table
         self.tf_run_dir_in_cfg = tf_run_dir_in_cfg
 
     def check_steps(self):
@@ -229,6 +231,13 @@ class TclScrGen(Messages):
                     list_ = self.mmmc_sdc_mode_table[i][0]
                 else:
                     list_ = list_ + ' ' + self.mmmc_sdc_mode_table[i][0]
+            for i in range(len(self.mmmc_ilm_sdc_mode_table)):
+                if self.mmmc_ilm_sdc_mode_table[i][0] != '' and \
+                        self.mmmc_ilm_sdc_mode_table[i][0] not in list_.split():
+                    if list_ == '':
+                        list_ = self.mmmc_ilm_sdc_mode_table[i][0]
+                    else:
+                        list_ = list_ + ' ' + self.mmmc_ilm_sdc_mode_table[i][0]
             print('set MMMC_SDC_MODES \"' + list_ + '\"')
             print('')
 
