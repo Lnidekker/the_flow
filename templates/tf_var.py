@@ -130,6 +130,15 @@ mmmc_sdc_mode_table = (
     ['', '']
 )
 
+# Variables from mmmc_ilm_sdc_mode_table are used to set ILM SDC files for
+# constraint modes during mmmc_gen execution.
+# Use the following mandatory template: ['<constraint mode name>', '<sdc file name>', ...]
+# SDC files will be searched in tf_dir_structure_table[sdc] directories.
+mmmc_ilm_sdc_mode_table = (
+    ['', ''],
+    ['', '']
+)
+
 # Variables from mmmc_analysis_view_syn_table are used to set analysis views for synthesis during mmmc_gen execution.
 # Use the following mandatory template:
 #   ['<constraint mode>', '<process>', '<voltage>', '<temperature>', '<extraction>', '<type of analysis>', '<active status>']

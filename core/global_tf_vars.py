@@ -106,6 +106,7 @@ tf_var_mmmc_formal_table_exists = 1
 
 # mmmc_gen variables
 mmmc_analysis_view_table_sdc_mode = {}
+mmmc_analysis_view_table_ilm_sdc_mode = {}
 mmmc_analysis_view_table_pvt_p = {}
 mmmc_analysis_view_table_pvt_v = {}
 mmmc_analysis_view_table_pvt_t = {}
@@ -120,9 +121,11 @@ mmmc_analysis_view_table_cdb = {}
 mmmc_analysis_view_table_qrc = {}
 mmmc_analysis_view_table_temperature = {}
 mmmc_analysis_view_table_sdc_mode_file = {}
+mmmc_analysis_view_table_ilm_sdc_mode_file = {}
 mmmc_analysis_view_table_lib_all = {}
 mmmc_analysis_view_table_qrc_all = {}
 mmmc_analysis_view_table_sdc_mode_file_all = {}
+mmmc_analysis_view_table_ilm_sdc_mode_file_all = {}
 
 mmmc_ocv_p = {}
 mmmc_ocv_v = {}

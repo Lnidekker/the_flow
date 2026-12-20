@@ -222,7 +222,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
             else:
                 run_tcl_scr_gen = TclScrGen(global_tf_vars.tf_syn_steps_dir,
                                             tf_var_tmp.tf_step_syn_table,
@@ -236,7 +237,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
 
         if global_tf_vars.tf_is_impl:
             if global_tf_vars.tf_var_impl_table_exists:
@@ -252,7 +254,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
             else:
                 run_tcl_scr_gen = TclScrGen(global_tf_vars.tf_impl_steps_dir,
                                             tf_var_tmp.tf_step_impl_table,
@@ -266,7 +269,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
 
         if global_tf_vars.tf_is_atpg:
             if global_tf_vars.tf_var_atpg_table_exists:
@@ -282,7 +286,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
             else:
                 run_tcl_scr_gen = TclScrGen(global_tf_vars.tf_atpg_steps_dir,
                                             tf_var_tmp.tf_step_atpg_table,
@@ -296,7 +301,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
 
         if global_tf_vars.tf_is_power:
             if global_tf_vars.tf_var_power_table_exists:
@@ -312,7 +318,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
             else:
                 run_tcl_scr_gen = TclScrGen(global_tf_vars.tf_power_steps_dir,
                                             tf_var_tmp.tf_step_power_table,
@@ -326,7 +333,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
         if global_tf_vars.tf_is_formal:
             if global_tf_vars.tf_var_formal_table_exists:
                 run_tcl_scr_gen = TclScrGen(global_tf_vars.tf_formal_steps_dir,
@@ -341,7 +349,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
             else:
                 run_tcl_scr_gen = TclScrGen(global_tf_vars.tf_formal_steps_dir,
                                             tf_var_tmp.tf_step_formal_table,
@@ -355,7 +364,8 @@ if __name__ == "__main__":
                                             tf_var_common.tf_var_common_table,
                                             tf_var_tmp.tf_var_mmmc_table,
                                             tf_var_tmp.mmmc_sdc_mode_table,
-                                            global_tf_vars.tf_run_dir_in_cfg)
+                                            global_tf_vars.tf_run_dir_in_cfg,
+                                            tf_var_tmp.mmmc_ilm_sdc_mode_table)
 
         run_tcl_scr_gen.run()
 
